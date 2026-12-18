@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-pry" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.prymarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166pry" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Pry" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Paraguay Public-Sector Market-Entry Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for independent public-sector market-entry and procurement-compliance tracking for an already-incorporated operator entering public contracts in the Republic of Paraguay (ISO 3166 PRY)." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/pry-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-PRY Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-PRY: cloud-itonami-iso3166-pry" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166PryToRepositoryAnchor",
+    "fromObject": "Iso3166PrySchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166PryToCanonicalParent",
+    "fromObject": "Iso3166PrySchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-pry-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CountryComplianceProfile": "entityId",
-  "StatuteFact": "entityId",
-  "CultureFact": "entityId",
-  "ProcurementAuthority": "entityId",
-  "OperatorRegistration": "entityId",
-  "ComplianceAuditEntry": "entityId"
+  "Iso3166PrySchemeEntry": "schemeEntryId",
+  "Iso3166PryConceptNode": "conceptNodeId",
+  "Iso3166PryCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166PryReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-country-compliance": {
-    "objectType": "CountryComplianceProfile",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166PrySchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "register-operator-ruc": {
-    "objectType": "OperatorRegistration",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Iso3166PryConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-compliance-audit": {
-    "objectType": "ComplianceAuditEntry",
-    "primaryKey": "entityId"
-  },
-  "refresh-culture-catalog": {
-    "objectType": "CultureFact",
-    "primaryKey": "entityId"
-  },
-  "deactivate-procurement-authority": {
-    "objectType": "ProcurementAuthority",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166PryCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
