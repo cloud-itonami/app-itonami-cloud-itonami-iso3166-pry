@@ -1,22 +1,16 @@
-export {
-  deactivateProcurementAuthority,
-  recordComplianceAudit,
-  refreshCultureCatalog,
-  registerOperatorRuc,
-  verifyCountryCompliance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceAuditEntry,
-  CountryComplianceProfile,
-  CultureFact,
-  OperatorRegistration,
-  ProcurementAuthority,
-  StatuteFact,
+  RepositoryAnchor,
+  Iso3166PryConceptNode,
+  Iso3166PryCrosswalkEdge,
+  Iso3166PryReceipt,
+  Iso3166PrySchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

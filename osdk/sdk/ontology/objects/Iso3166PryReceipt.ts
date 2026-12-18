@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceAuditEntry } from './ComplianceAuditEntry.js';
-import type { CountryComplianceProfile } from './CountryComplianceProfile.js';
+import type { Iso3166PrySchemeEntry } from './Iso3166PrySchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorRegistration {
+export namespace Iso3166PryReceipt {
   export type PropertyKeys =
-    | 'commercialRegistrationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incorporationDate'
-    | 'isComplianceVerified'
-    | 'rucNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationDate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntries: ComplianceAuditEntry.ObjectSet;
-    readonly verifiedCountryProfiles: CountryComplianceProfile.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166PrySchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommercialRegistrationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commercialRegistrationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace OperatorRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace OperatorRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IncorporationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly incorporationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsComplianceVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isComplianceVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RucNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rucNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace OperatorRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationDate'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorRegistration, OperatorRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166PryReceipt, Iso3166PryReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorRegistration.Props = keyof OperatorRegistration.Props,
-  > = $Osdk.Instance<OperatorRegistration, OPTIONS, K>;
+    K extends keyof Iso3166PryReceipt.Props = keyof Iso3166PryReceipt.Props,
+  > = $Osdk.Instance<Iso3166PryReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorRegistration.Props = keyof OperatorRegistration.Props,
+    K extends keyof Iso3166PryReceipt.Props = keyof Iso3166PryReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorRegistration extends $ObjectTypeDefinition {
+export interface Iso3166PryReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorRegistration';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166PryReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorRegistration.ObjectSet;
-    props: OperatorRegistration.Props;
-    linksType: OperatorRegistration.Links;
-    strictProps: OperatorRegistration.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorRegistration';
-    description: 'Registration record for the already-incorporated operator seeking to enter Paraguay public contracts.';
-    displayName: 'Operator Registration';
+    objectSet: Iso3166PryReceipt.ObjectSet;
+    props: Iso3166PryReceipt.Props;
+    linksType: Iso3166PryReceipt.Links;
+    strictProps: Iso3166PryReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166PryReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-PRY.';
+    displayName: 'ISO3166-PRY Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface OperatorRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<ComplianceAuditEntry, true>;
-      verifiedCountryProfiles: $ObjectMetadata.Link<CountryComplianceProfile, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166PrySchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommercialRegistrationId'
+       *   display name: 'CanonicalTargetId'
        */
-      commercialRegistrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface OperatorRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface OperatorRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncorporationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      incorporationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsComplianceVerified'
+       *   display name: 'ReceiptId'
        */
-      isComplianceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RucNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      rucNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface OperatorRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationDate'
+       *   display name: 'VerifiedAt'
        */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorRegistration';
+    rid: 'ri.Iso3166PryReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorRegistration = {
+export const Iso3166PryReceipt = {
   type: 'object',
-  apiName: 'OperatorRegistration',
+  apiName: 'Iso3166PryReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorRegistration',
+    rid: 'ri.Iso3166PryReceipt',
   },
-} satisfies OperatorRegistration & { internalDoNotUseMetadata: { rid: string } } as OperatorRegistration;
+} satisfies Iso3166PryReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166PryReceipt;
